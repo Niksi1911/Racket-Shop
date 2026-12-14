@@ -22,6 +22,10 @@ class Details extends React.Component {
                 <p>Weight: {racket.weight} g</p>
                 <p>Level: {racket.level}</p>
                 <p>Description: {racket.description}</p>
+
+                <button onClick={() => this.props.addToCart(racket)}>
+                    Dodaj u kosaricu
+                </button>
             </div>
         );
 

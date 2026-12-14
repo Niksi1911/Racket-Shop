@@ -3,8 +3,13 @@ import racketShop from "../src/assets/racket-shop.png"
 import cartIcon from "../src/assets/cart-icon.png"
 import { Link } from "react-router";
 import "./NavBar.css";
+import { useContext } from "react";
+import { CartContext } from "./context";
 
 function NavBar() {
+
+    const { cart } = useContext(CartContext);
+
     return (
         <div className="navbar">
             <div className="navbar-container">
@@ -19,10 +24,10 @@ function NavBar() {
                         Home
                     </Link>
 
-                    <div className="navbar-cart">
+                    <Link to="/cart" className="navbar-cart">
                        <img src={cartIcon} alt="" className="navbar-cart-icon" />
-                       <span> Cart (0)</span>
-                    </div>
+                       <span> Cart ({cart.length})</span>
+                    </Link>
 
                 </div>
             </div>
