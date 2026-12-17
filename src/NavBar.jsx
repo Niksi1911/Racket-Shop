@@ -10,6 +10,11 @@ function NavBar() {
 
     const { cart } = useContext(CartContext);
 
+    let totalItems = 0;
+    cart.forEach((item) => {
+        totalItems = totalItems + item.quantity;
+    });
+
     return (
         <div className="navbar">
             <div className="navbar-container">
@@ -26,7 +31,7 @@ function NavBar() {
 
                     <Link to="/cart" className="navbar-cart">
                        <img src={cartIcon} alt="" className="navbar-cart-icon" />
-                       <span> Cart ({cart.length})</span>
+                       <span> Cart ({totalItems})</span>
                     </Link>
 
                 </div>

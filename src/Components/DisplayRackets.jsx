@@ -7,10 +7,10 @@ function DisplayRackets({ rackets }) {
         <>
             {rackets.map((racket) => {
                 return (
-                    <div className="racketsDisplay" key={racket.id}>
+                    <div className="racketsDisplay" key={racket._id}>
                         <span>{racket.name}</span>
                         
-                        <Link to={`/details/${racket.id}`} state={{ racket }}>
+                        <Link to={`/details/${racket._id}`} state={{ racket }}>
                             <button>INFO</button>
                         </Link>
                         

@@ -15,7 +15,7 @@ class Details extends React.Component {
             <div>
                 <h1>{racket.name}</h1>
 
-                <p>ID: {racket.id}</p>
+                <p>ID: {racket._id}</p>
                 <p>Sport: {racket.sport}</p>
                 <p>Brand: {racket.brand}</p>
                 <p>Price: {racket.price} €</p>

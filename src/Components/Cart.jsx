@@ -16,7 +16,7 @@ function Cart(){
             <h1>KOSARICA</h1>
             {cart.map((item)=>{
                 return(
-                    <div key={item.id}>
+                    <div key={item._id}>
                         <p>{item.name}</p>
                         <p> | Kolicina : {item.quantity}</p>
                         <p> | Cijena : {item.price * item.quantity}</p>

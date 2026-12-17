@@ -4,6 +4,8 @@ import DisplayRackets from "./DisplayRackets";
 import "./HomePage.css";
 import heroImage from "../assets/hero.png"
 
+const API_URL = "http://localhost:4000/api";
+
 function HomePapge() {
 
     const [rackets, setRackets] = useState([]);
@@ -16,7 +18,7 @@ function HomePapge() {
     // 1. POZIV: sportovi
     useEffect(() => {
         axios
-            .get('https://mockserver.in/api/wild-cloud-6648/rackets')
+            .get(`${API_URL}/sports`)
             .then((response) => {
                 setSports(response.data.sports);
             })
@@ -31,7 +33,7 @@ function HomePapge() {
             return;
         }
         axios
-            .get(`https://mockserver.in/api/wild-cloud-6648/rackets/${sport}`)
+            .get(`${API_URL}/rackets?sport=${sport}`)
             .then((response) => {
                 setRackets(response.data.rackets);
             })
